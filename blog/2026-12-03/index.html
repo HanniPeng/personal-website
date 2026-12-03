@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Skills 还有用吗？看看 Uber 如何管理 5000 多个 Skills，月调用超百万次 · Hanni Peng</title>
+<meta name="description" content="Skills 是用Markdown格式(.md)写成的提示词、参考资料、脚本和工作流程，用来告诉大模型和 AI 智能体（Agent）如何完成工作。 过去这半年我装了很多 Skills，一种是跟风从 GitHub 上装的宝">
+<meta name="author" content="Hanni Peng">
+<link rel="canonical" href="https://www.hannipeng.com/blog/2026-12-03/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Skills 还有用吗？看看 Uber 如何管理 5000 多个 Skills，月调用超百万次 · Hanni Peng">
+<meta property="og:description" content="Skills 是用Markdown格式(.md)写成的提示词、参考资料、脚本和工作流程，用来告诉大模型和 AI 智能体（Agent）如何完成工作。 过去这半年我装了很多 Skills，一种是跟风从 GitHub 上装的宝">
+<meta property="og:url" content="https://www.hannipeng.com/blog/2026-12-03/">
+<meta property="og:site_name" content="Hanni Peng">
+<link rel="alternate" type="application/rss+xml" title="Hanni Peng · 文章" href="/blog/feed.xml">
+<link rel="preload" href="/assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/assets/wechat-qr.js" defer></script>
+<meta property="article:published_time" content="2026-12-03">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI Skills 还有用吗？看看 Uber 如何管理 5000 多个 Skills，月调用超百万次","datePublished":"2026-12-03","author":{"@type":"Person","name":"Hanni Peng","url":"https://www.hannipeng.com"},"mainEntityOfPage":"https://www.hannipeng.com/blog/2026-12-03/","inLanguage":"zh-CN"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="/" class="logo">Hanni Peng</a>
+  <nav>
+    <a href="/blog/">文章</a>
+    <a href="/blog/archive/">归档</a>
+    <a href="/#about">关于</a>
+  </nav>
+</header>
+<main>
+<article class="post">
+  <p class="post-date"><time datetime="2026-12-03">2026年12月3日 · 星期四</time></p>
+  <h1 class="post-title">AI Skills 还有用吗？看看 Uber 如何管理 5000 多个 Skills，月调用超百万次</h1>
+  <div class="post-body">
+<p>Skills 是用Markdown格式(.md)写成的提示词、参考资料、脚本和工作流程，用来告诉大模型和 AI 智能体（Agent）如何完成工作。</p>
+<p>过去这半年我装了很多 Skills，一种是跟风从 GitHub 上装的宝玉（baoyu）公众号排版、归藏（Guizang）的 PPT 模板，都是“爆款”。但坦白说，用的次数很少很少。也许免费的，不太珍惜。</p>
+<p>还有一种是自己创作的，市场调研、竞争分析、客户洞察、GEO 分析、公众号写作……</p>
+<p>刚开始挺有成就感，就是想不起来用。这段时间大模型升级，我发现直接问 AI，效果也没差。</p>
+<p>大模型越来越聪明，Skills 是不是就没用了？</p>
+<p>最近 Uber 工程团队分享的一篇文章《How Uber Evals 1 Million Agent Skill Invocations a Month》，介绍了他们如何管理 5000 多个 Skills，做到单月调用超过 100 万次。</p>
+<p>Build once. Execute at scale. Improve with every feedback loop.一次构建，规模化执行，在每一次反馈中持续改进。</p>
+<p>文中很多内容非常有价值，结合我自己的亲身体验，我也想把一些如何写好skills、如何用好skills的经验分享给你。说不定对你个人创业或者团队AI实践有些启发。</p>
+<p>1.像管软件一样管 Skills</p>
+<p>Uber认为Skills需要用 Git 统一管理 。</p>
+<p>你可以把 Git 理解为一个版本管理工具，记录每次修改，必要时还能退回之前的版本。</p>
+<p>如果没有 Git，你可能会保存一堆文件：客户洞察最终版、最终修改版、最终修改版 2……最后自己也不知道哪个版本最好用。</p>
+<p>另外每个 Skill 都有负责人，修改、审核、发布都有流程。员工在 Claude Code、Codex 等不同工具之间切换，调用的依然是同一套 Skills。</p>
+<p>2.模型变强，Skills要做“断舍离”</p>
+<p>Uber 做过一个“消融实验（Ablation Study）”：同样的真实任务，一组用 Skill，一组不用，再盲测质量。</p>
+<p>在一项执行查询技能的消融测试中，未使用该技能的会话多调用了 13% 的工具，工具报错次数是其 6 倍，耗时多了 31%；而带有该技能的回答，在盲测比较中赢得了 87%。</p>
+<p>不过，提升答案质量的技能也是有代价的，Token 调用成本和耗时也相对长一些。</p>
+<p>另外，随着模型变强，有些 Skill 表现并不好，甚至因为信息和经验过时拖了后腿，定期淘汰是必须的。</p>
+<p>3.写 Skill 之前，先写任务规范 Spec</p>
+<p>Uber 在写 Skill 之前，会先写一份任务规范（Spec）。</p>
+<p>把目标、输入信息、限制条件和质量标准定义清楚后，再生成执行指令。</p>
+<p>未来模型升级或更换 Agent，用原来的 Spec 重新生成 Skill 就行。</p>
+<p>三条很实用的写Skill的原则：</p>
+<ul>
+<li><p>每步只做一件事，并且能够验证结果</p>
+</li>
+<li><p>检查执行结果后，再进入下一步</p>
+</li>
+<li><p>写清楚失败了怎么办，不能只写“请重试”</p>
+</li>
+</ul>
+<p>很多时候我们写 Skill，习惯一口气让 AI 把调研、分析、出方案全干了，结果第一步资料就找偏了，一步错步步错。</p>
+<p>4.Skills 太多了，如何选适合自己的那一款？</p>
+<p>针对“做了却想不起来用”的问题，Uber 建了一套 Skill Discovery（技能发现）机制。</p>
+<p>根据当前任务自动推荐合适的 Skill，按使用情况和测试结果排序。</p>
+<p>调用方式分成了两种：</p>
+<p>一种是员工知道自己需要什么 Skill，自己寻找并调用；</p>
+<p>另一种是员工只需告诉 Agent 要完成什么任务，由 Agent 自动寻找和调用合适的 Skills。</p>
+<p>Uber 正在探索的 Task Router，就是希望实现后一种方式。</p>
+<p>也就是说未来Skills ，首先是为 Agent 设计的能力组件，其次才是给人手动调用的工具。</p>
+<p>当然，像深度研究和创意构思这类工作，喜欢直接和 AI 对话也不需要Skills。</p>
+<p>好了，这些听起来都很理想，有个关键的问题没解决。</p>
+<p>5.Skills 是经验和流程，员工真的愿意分享吗？</p>
+<p>一个更尖锐的问题是：员工为什么要把自己的经验“贡献”给公司，给别人用？  </p>
+<p>Uber是工程师文化， 允许各团队开发和共享 Skills，设有负责人和同行审核机制，贡献者也能看到自己的 Skill 被调用了多少次。</p>
+<p>衡量每项技能的指标，以及每个指标的用途</p>
+<p>但是一个优秀的销售，攒了多年的客户沟通经验，一个资深营销人，打磨出一套市场研究和产品定位的方法，是他们安身立命的本钱。</p>
+<p>如果把经验全部封装成 Skill 让全员调用，自己怎么办？</p>
+<p>尤其当公司一边号召拥抱 AI，一边强调降本增效时，这种顾虑再正常不过。</p>
+<p>我认为当企业希望沉淀组织能力，就必须重新设计认可与激励机制，首先就是学习Uber这种把Skills的使用情况做量化。</p>
+<p>只有这样，才可能谈下一步的激励和回报。</p>
+<p>比如当一位专家开发的客户洞察 Skill 提升了整个团队的产出，应该被认为是这项能力的“产品负责人”，分享产品收益。</p>
+<p>不过，这不是完美答案，就算是工作流程可以分享，个人的判断力、决策依据等还是无法变成Skills。</p>
+<p>6.Skills 本该让任务自动完成，但为什么更忙了？</p>
+<p>Skills 能让成熟流程被复用，让不同经验水平的销售和市场人员，都能获得稳定的专业支持。</p>
+<p>但效率提高之后，大家真的会有更多时间去研究客户、打磨创意吗？</p>
+<p>回顾过去，企业引入 CRM、营销自动化（Marketing Automation）时，也曾承诺解放营销人的双手。</p>
+<p>结果呢？并没有变轻松，只是被塞进了更多的执行任务。</p>
+<p>AI 很可能会重演这一幕。</p>
+<p>如果管理层只把 AI 当成“多产出内容、多跑几个活动”的工具，营销人只会更忙。</p>
+<p>所有人都希望AI省下来的时间能真正流向理解客户、洞察市场、发现新需求，最终带来新增长。</p>
+<p>写在最后：</p>
+<p>现在写 Skills 越来越容易，但并不是每次和 AI 聊完总结一下就能叫 Skill，也不是把公司的流程 PPT 直接扔给 AI，就能自动长出一套好用的 Skills。</p>
+<p>我认为好 Skills 有这三个标准：</p>
+<ul>
+<li><p>能真解决一个具体问题。任务可能就是写一封邮件这么简单，反复测试结果，并持续优化。</p>
+</li>
+<li><p>有清晰的任务规范（Spec），把目标、限制条件和质量标准先定清楚，再谈具体指令。</p>
+</li>
+<li><p>经常用。几个月没用一次，就删掉吧。Skill 需要与时俱进，别让固有经验变成团队的条条框框。</p>
+</li>
+</ul>
+<p>原文作者：Hanni， 首次发表于公众号《时光笔记簿》</p>
+
+  </div>
+</article>
+<nav class="pager">
+  <a class="older" href="/blog/2026-12-02/"><span>← 上一篇</span>写培训大纲是AI最不擅长的事</a>
+  <span></span>
+</nav>
+</main>
+<footer class="site-footer">
+  <p>© 2026 Hanni Peng · 品牌与 GTM 顾问</p>
+  <p class="footer-links"><a href="#" data-wechat-qr>公众号 · 时光笔记簿</a><a href="https://www.linkedin.com/in/hanni-peng-5364362b/" target="_blank" rel="noopener">LinkedIn</a><a href="/blog/feed.xml">RSS</a></p>
+</footer>
+</body>
+</html>
